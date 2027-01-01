@@ -854,6 +854,8 @@ static void update_button_state_machine(struct button_obj_t* button, uint8_t btn
 static void handle_button_state(struct button_obj_t* button, button_mask_type_t current_mask, button_mask_type_t btn_mask)
 {
     uint8_t pressed = (current_mask & btn_mask) == btn_mask? 1 : 0;
+    if (!pressed && button->current_state == BTN_STATE_IDLE && button->last_state == BTN_STATE_IDLE)
+        return;
     update_button_state_machine(button, pressed);
 }
 
